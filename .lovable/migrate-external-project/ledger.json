@@ -1,0 +1,7 @@
+{"source":"code-archive (static GitHub Pages portfolio)","capabilities":[
+{"capability":"code/pages","source":"index.html single page","outcome":"migrate","status":"done","next_action":"none"},
+{"capability":"assets","source":"img/, favicon","outcome":"migrate","status":"done","next_action":"none"},
+{"capability":"google site verification","source":"meta tag + html file","outcome":"preserve","status":"done","next_action":"none"},
+{"capability":"ko-fi support","source":"ko-fi widget script","outcome":"preserve as link button","status":"done","next_action":"none"},
+{"capability":"database/records/auth/storage/schedules/webhooks/secrets","source":"none detected","outcome":"not applicable","status":"verified","next_action":"none"},
+{"capability":"cutover","source":"github pages domain","outcome":"user decision","status":"pending","next_action":"publish and optionally connect domain"}]}
