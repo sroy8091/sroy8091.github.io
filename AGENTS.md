@@ -39,4 +39,4 @@ use the editor.
 - Animated pieces live in src/components/portfolio/; page content stays in src/routes/index.tsx arrays. Why: keeps content edits simple.
 
 ## Ask-about-me chat
-- AskSumit runs fully in-browser: Chrome built-in Prompt API first, WebLLM (dynamic import) fallback; facts live in its PROFILE prompt; 5-question cap in localStorage. Why: user wants free, no API keys, static-hostable.
+- AskSumit runs fully in-browser: Chrome built-in Prompt API only when already "available", else keyword FAQ answers; no model downloads (user rejected 800MB WebLLM); facts live in its PROFILE prompt; 5-question cap in localStorage. Why: user wants free, no API keys, static-hostable.

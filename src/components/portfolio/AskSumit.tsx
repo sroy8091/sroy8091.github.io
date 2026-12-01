@@ -3,12 +3,11 @@ import { useEffect, useRef, useState } from "react";
 /**
  * "Ask Sumit" chat that runs fully in the visitor's browser.
  * 1) Chrome's built-in model (Gemini Nano, window.LanguageModel) when available.
- * 2) Otherwise WebLLM on WebGPU (model downloaded once and cached by the browser).
+ * 2) Otherwise instant prepared answers. Nothing is downloaded by this site.
  * No API keys, no server. Capped at MAX_Q questions per browser.
  */
 const MAX_Q = 5;
 const KEY = "ask-sumit-count";
-const WEBLLM_MODEL = "Llama-3.2-1B-Instruct-q4f16_1-MLC";
 
 const PROFILE = `You are "Sumit's assistant" on Sumit Roy's portfolio. Answer ONLY about Sumit using the facts below, in 1-3 short, friendly, slightly witty sentences. If the answer is not in the facts, say you don't know and suggest emailing sroy8091@gmail.com. Never invent facts.
 Facts:
@@ -31,45 +30,44 @@ type LMStatic = {
   create: (o: unknown) => Promise<LMSession>;
 };
 
-async function loadEngine(onStatus: (s: string) => void): Promise<Engine> {
-  const LM = (globalThis as unknown as { LanguageModel?: LMStatic }).LanguageModel;
-  if (LM) {
-    const avail = await LM.availability().catch(() => "unavailable");
-    if (avail !== "unavailable") {
-      onStatus(avail === "available" ? "waking up Chrome's built-in model…" : "Chrome is downloading its built-in model (one time)…");
-      const session = await LM.create({
-        initialPrompts: [{ role: "system", content: PROFILE }],
-        monitor(m: EventTarget) {
-          m.addEventListener("downloadprogress", (e) => onStatus(`downloading model… ${Math.round(((e as unknown as { loaded: number }).loaded) * 100)}%`));
-        },
-      });
-      return {
-        async *ask(history) {
-          let prev = "";
-          for await (const chunk of session.promptStreaming(history[history.length - 1]!.content)) {
-            // Older Chrome builds stream the full text so far; newer ones stream deltas.
-            if (chunk.startsWith(prev) && prev) { yield chunk.slice(prev.length); prev = chunk; }
-            else { yield chunk; prev += chunk; }
-          }
-        },
-      };
-    }
+const FAQ: { k: string[]; a: string }[] = [
+  { k: ["work", "job", "company", "booking", "employ", "role", "do for"], a: "Sumit is a Software Engineer at Booking.com — a backend developer who uses AI agents daily but makes the final call." },
+  { k: ["skill", "stack", "language", "tech", "python", "java", "node", "django", "spring", "backend"], a: "Backend mostly: Python/Django, Java/Spring and JavaScript/Node.js, plus a healthy interest in machine learning (Udacity ML courses)." },
+  { k: ["project", "built", "build", "portfolio", "app", "game"], a: "A few: Wordwick (Android word game), Darwin (system-design diagram builder), Jutsu (anime character from your GitHub repos), Chort (URL shortener), Maryo (Pygame boss fight), Snipcode (snippet sharing) and Syrus (voice chatbot)." },
+  { k: ["wordwick", "hangman"], a: "Wordwick is a hangman word game for Android with streaks, XP and power-ups — it's on the Play Store." },
+  { k: ["darwin", "diagram", "hld", "design"], a: "Darwin is a drag-and-drop high-level design diagram builder, built with React 19, Vite, Tailwind and TypeScript." },
+  { k: ["jutsu", "anime"], a: "Jutsu reads a GitHub user's repos and maps them to an anime character using Gemini AI." },
+  { k: ["hobby", "hobbies", "free time", "fun", "cricket", "badminton", "sport", "coffee", "chai"], a: "Off the keyboard: cricket and badminton. Fuelled by coffee (not chai)." },
+  { k: ["ai", "agent", "llm", "human", "robot", "bot"], a: "Powered by agents, steered by Sumit: agents help draft, a human writes the final commit." },
+  { k: ["ml", "machine learning"], a: "He's a machine learning enthusiast and did Udacity's ML algorithms courses." },
+  { k: ["blog", "write", "article", "dev.to"], a: "He writes technical blogs at dev.to/sroy8091." },
+  { k: ["contact", "email", "reach", "hire", "mail", "talk"], a: "Email sroy8091@gmail.com — an actual human replies. Also on LinkedIn and GitHub (sroy8091)." },
+  { k: ["github", "linkedin", "social", "link"], a: "GitHub: github.com/sroy8091 · LinkedIn: in.linkedin.com/in/sumit-roy-15a287aa · Blog: dev.to/sroy8091." },
+];
+
+function instantAnswer(q: string): string {
+  const t = q.toLowerCase();
+  let best = { score: 0, a: "" };
+  for (const f of FAQ) {
+    const score = f.k.filter((k) => new RegExp(`\\b${k}`).test(t)).length;
+    if (score > best.score) best = { score, a: f.a };
   }
-  if (!("gpu" in navigator)) throw new Error("no-local-ai");
-  onStatus("loading a small AI model into your browser (first time ~800 MB, then cached)…");
-  const webllm = await import("@mlc-ai/web-llm");
-  const engine = await webllm.CreateMLCEngine(WEBLLM_MODEL, {
-    initProgressCallback: (r) => onStatus(`loading model… ${Math.round(r.progress * 100)}%`),
-  });
+  return best.a || "Hmm, I don't have that one. Try asking about his work, projects, skills or hobbies — or email sroy8091@gmail.com.";
+}
+
+/** Chrome's built-in model only when already on the device; null means use instant answers. */
+async function loadEngine(): Promise<Engine | null> {
+  const LM = (globalThis as unknown as { LanguageModel?: LMStatic }).LanguageModel;
+  if (!LM || (await LM.availability().catch(() => "unavailable")) !== "available") return null;
+  const session = await LM.create({ initialPrompts: [{ role: "system", content: PROFILE }] });
   return {
     async *ask(history) {
-      const stream = await engine.chat.completions.create({
-        messages: [{ role: "system", content: PROFILE }, ...history],
-        stream: true,
-        temperature: 0.3,
-        max_tokens: 200,
-      });
-      for await (const c of stream) yield c.choices[0]?.delta?.content ?? "";
+      let prev = "";
+      for await (const chunk of session.promptStreaming(history[history.length - 1]!.content)) {
+        // Older Chrome builds stream the full text so far; newer ones stream deltas.
+        if (prev && chunk.startsWith(prev)) { yield chunk.slice(prev.length); prev = chunk; }
+        else { yield chunk; prev += chunk; }
+      }
     },
   };
 }
@@ -81,7 +79,7 @@ export function AskSumit() {
   const [busy, setBusy] = useState(false);
   const [status, setStatus] = useState("");
   const [used, setUsed] = useState(0);
-  const engine = useRef<Promise<Engine> | null>(null);
+  const engine = useRef<Promise<Engine | null> | null>(null);
   const inputRef = useRef<HTMLInputElement>(null);
   const endRef = useRef<HTMLDivElement>(null);
 
@@ -99,21 +97,22 @@ export function AskSumit() {
     setMsgs([...history, { role: "assistant", content: "" }]);
     setInput(""); setBusy(true);
     try {
-      engine.current ??= loadEngine(setStatus);
+      engine.current ??= loadEngine().catch(() => null);
       const eng = await engine.current;
-      setStatus("thinking like a human…");
-      let out = "";
-      for await (const d of eng.ask(history)) {
-        out += d; setStatus("");
-        setMsgs([...history, { role: "assistant", content: out }]);
+      if (!eng) {
+        setMsgs([...history, { role: "assistant", content: instantAnswer(q) }]);
+      } else {
+        setStatus("thinking like a human…");
+        let out = "";
+        for await (const d of eng.ask(history)) {
+          out += d; setStatus("");
+          setMsgs([...history, { role: "assistant", content: out }]);
+        }
       }
       const n = used + 1; setUsed(n); localStorage.setItem(KEY, String(n));
     } catch (err) {
       engine.current = null;
-      const msg = err instanceof Error && err.message === "no-local-ai"
-        ? "Your browser can't run a local AI model. Try desktop Chrome or Edge, or just email me at sroy8091@gmail.com — an actual human replies."
-        : "My local brain tripped over something. Try again, or email sroy8091@gmail.com.";
-      setMsgs([...history, { role: "assistant", content: msg }]);
+      setMsgs([...history, { role: "assistant", content: instantAnswer(q) }]);
     } finally { setBusy(false); setStatus(""); }
   }
 
@@ -131,7 +130,7 @@ export function AskSumit() {
             <span className="shrink-0 text-xs text-noise">{Math.max(0, left)}/{MAX_Q} left</span>
           </div>
           <div className="flex-1 space-y-3 overflow-y-auto p-4">
-            <p className="text-muted-foreground">Hi! I'm a small AI running locally on your device — no servers, no tokens billed. Ask me about Sumit's work, projects or hobbies.</p>
+            <p className="text-muted-foreground">Hi! I run entirely on your device — no servers, no downloads, no tokens billed. Ask me about Sumit's work, projects or hobbies.</p>
             {msgs.map((m, i) => (
               <div key={i} className={m.role === "user" ? "ml-8 rounded-lg bg-paper px-3 py-2 text-ink" : "mr-4 whitespace-pre-wrap text-foreground"}>
                 {m.content || (status ? null : "…")}
