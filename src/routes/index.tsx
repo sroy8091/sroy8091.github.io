@@ -1,15 +1,15 @@
 import { HumanCaptcha } from "@/components/portfolio/HumanCaptcha";
 import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useRef, useState } from "react";
-import prof from "@/assets/profile-medium.png.asset.json";
-import wordwick from "@/assets/wordwick.png.asset.json";
-import darwin from "@/assets/darwin.png.asset.json";
-import jutsu from "@/assets/jutsu.png.asset.json";
-import shortener from "@/assets/shortener.png.asset.json";
-import maryo from "@/assets/maryo.jpeg.asset.json";
-import snip from "@/assets/snip.png.asset.json";
-import syrus from "@/assets/syrus.png.asset.json";
-import askChat from "@/assets/ask-sumit-chat.png.asset.json";
+import prof from "@/assets/profile-medium.png";
+import wordwick from "@/assets/wordwick.png";
+import darwin from "@/assets/darwin.png";
+import jutsu from "@/assets/jutsu.png";
+import shortener from "@/assets/shortener.png";
+import maryo from "@/assets/maryo.jpeg";
+import snip from "@/assets/snip.png";
+import syrus from "@/assets/syrus.png";
+import askChat from "@/assets/ask-sumit-chat.png";
 import { AgentLogs } from "@/components/portfolio/AgentLogs";
 import { TypoTyper } from "@/components/portfolio/TypoTyper";
 import { Reveal } from "@/components/portfolio/Reveal";
@@ -48,7 +48,7 @@ type Project = {
 const projects: Project[] = [
   {
     title: "This Portfolio",
-    img: askChat.url,
+    img: askChat,
     note: "agents drafted. I shipped.",
     text: "The site you're on a with a chatbot that answers from the visitor's own device.",
     bullets: [
@@ -64,7 +64,7 @@ const projects: Project[] = [
   },
   {
     title: "Wordwick",
-    img: wordwick.url,
+    img: wordwick,
     note: "Because words stick.",
     text: "A word-guessing hangman game for Android with streaks, XP, and power-ups.",
     bullets: [
@@ -78,7 +78,7 @@ const projects: Project[] = [
   },
   {
     title: "Darwin: High-Level Design Diagram Builder",
-    img: darwin.url,
+    img: darwin,
     note: "Natural selection for better diagrams.",
     text: "An interactive web application for creating High-Level Design (HLD) diagrams.",
     bullets: [
@@ -93,7 +93,7 @@ const projects: Project[] = [
   },
   {
     title: "Jutsu: Anime Character Generator",
-    img: jutsu.url,
+    img: jutsu,
     note: "Your repos, but make it anime.",
     text: "A web app that generates anime characters based on GitHub repositories using Gemini AI. Enter a github username and get a anime character based on your github repos.",
     bullets: [
@@ -107,7 +107,7 @@ const projects: Project[] = [
   },
   {
     title: "Chort",
-    img: shortener.url,
+    img: shortener,
     note: "Small links. Big stories.",
     text: "URL shortener service",
     bullets: [
@@ -120,7 +120,7 @@ const projects: Project[] = [
   },
   {
     title: "Maryo",
-    img: maryo.url,
+    img: maryo,
     note: "Same vibes. New pixels.",
     text: "Final boss of Maryo. Try to beat him.",
     bullets: [
@@ -135,7 +135,7 @@ const projects: Project[] = [
   },
   {
     title: "Snipcode",
-    img: snip.url,
+    img: snip,
     note: "Ctrl+C, but with feelings.",
     text: "Code saving and sharing",
     bullets: [
@@ -150,7 +150,7 @@ const projects: Project[] = [
   },
   {
     title: "Chatbot",
-    img: syrus.url,
+    img: syrus,
     note: "Built an agent before it was cool.",
     text: "Self Learning Chatbot",
     bullets: [
@@ -408,7 +408,7 @@ function Index() {
                 </div>
                 <Reveal className="polaroid relative mx-auto w-64 rounded-sm bg-paper p-3 pb-14 shadow-paper md:w-72">
                   <img
-                    src={prof.url}
+                    src={prof}
                     alt="Sumit Roy"
                     loading="lazy"
                     width={288}

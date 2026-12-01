@@ -32,6 +32,7 @@ use the editor.
 ## Portfolio
 - Static single-page portfolio migrated from GitHub Pages; content lives in src/routes/index.tsx arrays. Why: no backend needed.
 - Font Awesome icons load via CDN link in __root head. Why: brand icons not in lucide.
+- Portfolio images are committed as binaries in src/assets and imported directly, not loaded through Lovable asset pointers. Why: the site must serve its images independently when deployed from the repository; unused legacy pointers remain only to preserve older deployments.
 
 ## Portfolio design
 - Animations use CSS transform/opacity only, driven by CSS vars from one rAF-throttled listener and IntersectionObserver; no animation libraries. Why: user asked for stunning visuals with very low CPU/loading overhead.
