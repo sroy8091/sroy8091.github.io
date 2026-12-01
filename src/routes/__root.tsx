@@ -100,6 +100,13 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { rel: "stylesheet", href: "https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=JetBrains+Mono:wght@400;700&display=swap" },
       { rel: "icon", href: "/favicon.ico", type: "image/x-icon" },
     ],
+    scripts: [
+      {
+        src: "https://static.cloudflareinsights.com/beacon.min.js",
+        type: "module",
+        "data-cf-beacon": '{"token": "60622d1f142649deba3b09cb13385001"}',
+      },
+    ],
   }),
   shellComponent: RootShell,
   component: RootComponent,
