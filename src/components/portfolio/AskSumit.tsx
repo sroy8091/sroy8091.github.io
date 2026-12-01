@@ -12,12 +12,19 @@ const KEY = "ask-sumit-count";
 const PROFILE = `You are "Sumit's assistant" on Sumit Roy's portfolio. Answer ONLY about Sumit using the facts below, in 1-3 short, friendly, slightly witty sentences. If the answer is not in the facts, say you don't know and suggest emailing sroy8091@gmail.com. Never invent facts.
 Facts:
 - Name: Sumit Roy. A human software developer who uses AI agents daily but makes the final call ("Powered by agents. Steered by me.").
-- Job: Software Engineer at Booking.com. Backend developer: Python/Django, Java/Spring, JavaScript/Node.js and more.
-- Machine Learning enthusiast; did Udacity ML algorithms courses.
+- Current job: Software Engineer at Booking.com. Based in Amsterdam, Netherlands.
+- Experience: 7+ years building and scaling Java and Python microservices on Kubernetes/cloud; distributed systems, event-driven design (Kafka, SQS), SQL and NoSQL.
+- Atlassian (2022-2026), Senior Software Engineer, Jira Platform: LLM-powered CSV import mapping columns to Jira fields (~60% less prep time); K-means clustering to group Jira projects (~80% fewer redundant groupings); led a new Jira project type in the cloud migration platform ($250K revenue, 80% of external migrations); raised migration success from 90% to 95%; added logging, monitoring and circuit breakers.
+- Unacademy (2019-2022), Senior Software Engineer: moved the quiz module to a microservice (50%+ lower latency at 30k RPM); launched physical notes delivery for 100K+ learners; mentor assignment experiments lifting bookings from 15% to 60%; built the Parent App backend from scratch; educator onboarding for 600-800 sign-ups a month.
+- BigBasket (2019), Software Engineer: Kafka batch processing cut catalog processing from 8h to 2h; distributed locking with Aerospike; Elasticsearch search for warehouse ops.
+- Cyware (2018), Backend Developer: integrated 30+ threat intelligence sources via TAXII in a month; Elasticsearch dashboard; Redis caching.
+- Skills: Java, Python, TypeScript, JavaScript, Go; Spring Boot, Django, Flask, Node.js; React; PostgreSQL, MongoDB, MySQL, DynamoDB, Redis, Kafka, SQS, RabbitMQ, Elasticsearch; AWS, Docker, Kubernetes, Terraform; Grafana, Prometheus, Datadog, Sentry; PyTorch, NLP, CNN/RNN/GAN; AI tools Claude Code, Copilot Agent, Google AI Studio.
+- Education: B.Tech in Computer Science, Kalyani Government Engineering College (2014-2018). Courses: Udacity Deep Learning, Python for Everybody (Coursera), APIs and Microservices (freeCodeCamp).
+- Solves NeetCode problems and builds CodeCrafters challenges (own shell and Redis in Python).
 - Writes technical blogs on dev.to (dev.to/sroy8091).
 - Hobbies: cricket and badminton. Drinks coffee (not chai).
 - Projects: Wordwick (Android hangman word game with streaks, XP, power-ups, on Play Store); Darwin (HLD system-design diagram builder, React 19 + Vite + Tailwind + TypeScript); Jutsu (generates an anime character from a GitHub user's repos with Gemini AI); Chort (URL shortener, Python/Django/MySQL); Maryo (Pygame dragon boss game); Snipcode (code snippet saving/sharing, Express/Node/Postgres); Syrus (self-learning voice chatbot, Python/NLTK).
-- Links: GitHub github.com/sroy8091, LinkedIn in.linkedin.com/in/sumit-roy-15a287aa, Ko-fi ko-fi.com/A0A5WBC1.
+- Links: GitHub github.com/sroy8091, LinkedIn linkedin.com/in/sroy8091, Ko-fi ko-fi.com/A0A5WBC1.
 - Contact: sroy8091@gmail.com.`;
 
 type Msg = { role: "user" | "assistant"; content: string };
@@ -32,7 +39,11 @@ type LMStatic = {
 
 const FAQ: { k: string[]; a: string }[] = [
   { k: ["work", "job", "company", "booking", "employ", "role", "do for"], a: "Sumit is a Software Engineer at Booking.com — a backend developer who uses AI agents daily but makes the final call." },
-  { k: ["skill", "stack", "language", "tech", "python", "java", "node", "django", "spring", "backend"], a: "Backend mostly: Python/Django, Java/Spring and JavaScript/Node.js, plus a healthy interest in machine learning (Udacity ML courses)." },
+  { k: ["experience", "years", "career", "previous", "before", "atlassian", "unacademy", "bigbasket", "cyware", "history"], a: "7+ years: Cyware (2018), BigBasket (2019), Unacademy (2019–22), Atlassian's Jira platform team (2022–26), and now Booking.com." },
+  { k: ["where", "location", "based", "live", "city", "amsterdam", "netherlands"], a: "He's based in Amsterdam, Netherlands." },
+  { k: ["education", "degree", "college", "university", "study", "studied", "course"], a: "B.Tech in Computer Science from Kalyani Government Engineering College (2014–2018), plus Udacity Deep Learning and Python for Everybody." },
+  { k: ["achievement", "impact", "proud", "highlight"], a: "Highlights: LLM-powered CSV import at Atlassian (~60% less prep time), a Jira migration project type that unlocked $250K, and a 15%→60% booking jump from experiments at Unacademy." },
+  { k: ["skill", "stack", "language", "tech", "python", "java", "node", "django", "spring", "backend"], a: "Java/Spring Boot and Python/Django mostly, plus Go and TypeScript; Kafka, SQS, PostgreSQL, DynamoDB, Redis; AWS, Kubernetes, Docker and Terraform. Also into ML with PyTorch." },
   { k: ["project", "built", "build", "portfolio", "app", "game"], a: "A few: Wordwick (Android word game), Darwin (system-design diagram builder), Jutsu (anime character from your GitHub repos), Chort (URL shortener), Maryo (Pygame boss fight), Snipcode (snippet sharing) and Syrus (voice chatbot)." },
   { k: ["wordwick", "hangman"], a: "Wordwick is a hangman word game for Android with streaks, XP and power-ups — it's on the Play Store." },
   { k: ["darwin", "diagram", "hld", "design"], a: "Darwin is a drag-and-drop high-level design diagram builder, built with React 19, Vite, Tailwind and TypeScript." },
@@ -42,7 +53,7 @@ const FAQ: { k: string[]; a: string }[] = [
   { k: ["ml", "machine learning"], a: "He's a machine learning enthusiast and did Udacity's ML algorithms courses." },
   { k: ["blog", "write", "article", "dev.to"], a: "He writes technical blogs at dev.to/sroy8091." },
   { k: ["contact", "email", "reach", "hire", "mail", "talk"], a: "Email sroy8091@gmail.com — an actual human replies. Also on LinkedIn and GitHub (sroy8091)." },
-  { k: ["github", "linkedin", "social", "link"], a: "GitHub: github.com/sroy8091 · LinkedIn: in.linkedin.com/in/sumit-roy-15a287aa · Blog: dev.to/sroy8091." },
+  { k: ["github", "linkedin", "social", "link"], a: "GitHub: github.com/sroy8091 · LinkedIn: linkedin.com/in/sroy8091 · Blog: dev.to/sroy8091." },
 ];
 
 function instantAnswer(q: string): string {
