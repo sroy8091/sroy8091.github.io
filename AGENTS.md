@@ -37,3 +37,6 @@ use the editor.
 - Animations use CSS transform/opacity only, driven by CSS vars from one rAF-throttled listener and IntersectionObserver; no animation libraries. Why: user asked for stunning visuals with very low CPU/loading overhead.
 - Every animation must respect prefers-reduced-motion. Why: accessibility.
 - Animated pieces live in src/components/portfolio/; page content stays in src/routes/index.tsx arrays. Why: keeps content edits simple.
+
+## Ask-about-me chat
+- AskSumit runs fully in-browser: Chrome built-in Prompt API first, WebLLM (dynamic import) fallback; facts live in its PROFILE prompt; 5-question cap in localStorage. Why: user wants free, no API keys, static-hostable.

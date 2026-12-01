@@ -12,6 +12,7 @@ import syrus from "@/assets/syrus.png.asset.json";
 import { AgentLogs } from "@/components/portfolio/AgentLogs";
 import { TypoTyper } from "@/components/portfolio/TypoTyper";
 import { Reveal } from "@/components/portfolio/Reveal";
+import { AskSumit } from "@/components/portfolio/AskSumit";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -254,6 +255,8 @@ function Index() {
           </Reveal>
         </div>
       </footer>
+
+      <AskSumit />
 
       {video && (
         <div role="dialog" aria-modal="true" aria-label={video.title} className="fixed inset-0 z-50 flex items-center justify-center bg-background/80 p-4" onClick={() => setVideo(null)}>
