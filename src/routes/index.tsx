@@ -9,6 +9,7 @@ import shortener from "@/assets/shortener.png.asset.json";
 import maryo from "@/assets/maryo.jpeg.asset.json";
 import snip from "@/assets/snip.png.asset.json";
 import syrus from "@/assets/syrus.png.asset.json";
+import askChat from "@/assets/ask-sumit-chat.png.asset.json";
 import { AgentLogs } from "@/components/portfolio/AgentLogs";
 import { TypoTyper } from "@/components/portfolio/TypoTyper";
 import { Reveal } from "@/components/portfolio/Reveal";
@@ -30,7 +31,7 @@ export const Route = createFileRoute("/")({
 
 type Project = {
   title: string; img: string; text: string; bullets: string[]; note: string;
-  live?: { label: string; href: string }; video?: string; repo: string;
+  live?: { label: string; href: string }; video?: string; repo: string; chat?: boolean;
 };
 
 const projects: Project[] = [
@@ -55,6 +56,9 @@ const projects: Project[] = [
   { title: "Chatbot", img: syrus.url, note: "Built an agent before it was cool.", text: "Self Learning Chatbot",
     bullets: ["A chatbot that can reply with voice, built when chatbots were alien", "It can learn from the user and reply accordingly", "Built with python, nltk, pyttsx3"],
     video: "tLhd5MQm--c", repo: "https://github.com/sroy8091/Syrus" },
+  { title: "This Portfolio", img: askChat.url, note: "agents drafted. I shipped.", text: "The site you're on — a human-run portfolio with a chatbot that answers from the visitor's own device.",
+    bullets: ["Ask about me chat: no servers, no API keys, no model downloads", "Uses Chrome's built-in AI when it's already on the device, otherwise instant prepared answers", "5 questions per visitor, then it politely points at email", "Human-verification captcha, typo animations and an agent-log background", "Built with React 19, TanStack Start, Vite, Tailwind CSS, TypeScript"],
+    live: { label: "Live site", href: "https://sroy8091.github.io/" }, chat: true, repo: "https://github.com/sroy8091/sroy8091.github.io" },
 ];
 
 const socials = [
@@ -228,6 +232,7 @@ function Index() {
                     <p className="mb-4 mt-auto -rotate-2 self-end font-hand text-2xl text-pen">{p.note}</p>
                     <div className="flex flex-wrap gap-2">
                       {p.live && <a href={p.live.href} target="_blank" rel="noreferrer" className="card-btn">{p.live.label}</a>}
+                      {p.chat && <button type="button" onClick={() => window.dispatchEvent(new Event("ask-sumit:open"))} className="card-btn">Try the chatbot</button>}
                       {p.video && <button type="button" onClick={() => setVideo({ id: p.video!, title: `${p.title} Demo Video` })} className="card-btn">Demo Video</button>}
                       <a href={p.repo} target="_blank" rel="noreferrer" className="card-btn">GitHub Repo</a>
                     </div>

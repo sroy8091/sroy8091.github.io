@@ -67,12 +67,17 @@ const FAQ: { k: string[]; a: string }[] = [
   { k: ["github", "linkedin", "social", "link"], a: "GitHub: github.com/sroy8091 · LinkedIn: linkedin.com/in/sroy8091 · Blog: dev.to/sroy8091." },
 ];
 
-function instantAnswer(q: string): string {
+export function instantAnswer(q: string): string {
   const t = q.toLowerCase();
-  let best = { score: 0, a: "" };
+  // Most keyword hits wins; ties go to the longest (most specific) keyword, so
+  // "snipcode" beats the generic "built"/"project" catch-alls.
+  let best = { hits: 0, reach: 0, a: "" };
   for (const f of FAQ) {
-    const score = f.k.filter((k) => new RegExp(`\\b${k}`).test(t)).length;
-    if (score > best.score) best = { score, a: f.a };
+    const matched = f.k.filter((k) => new RegExp(`\\b${k}`).test(t));
+    const reach = matched.reduce((m, k) => Math.max(m, k.length), 0);
+    if (matched.length > best.hits || (matched.length === best.hits && reach > best.reach)) {
+      best = { hits: matched.length, reach, a: f.a };
+    }
   }
   return best.a || "Hmm, I don't have that one. Try asking about his work, projects, skills or hobbies — or email sroy8091@gmail.com.";
 }
@@ -106,6 +111,12 @@ export function AskSumit() {
   const endRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => { setUsed(Number(localStorage.getItem(KEY) ?? 0)); }, []);
+  // Lets the portfolio card for this site open the chat from anywhere on the page.
+  useEffect(() => {
+    const openChat = () => setOpen(true);
+    window.addEventListener("ask-sumit:open", openChat);
+    return () => window.removeEventListener("ask-sumit:open", openChat);
+  }, []);
   useEffect(() => { if (open) inputRef.current?.focus(); }, [open, busy]);
   useEffect(() => { endRef.current?.scrollIntoView({ block: "end" }); }, [msgs, status]);
 
