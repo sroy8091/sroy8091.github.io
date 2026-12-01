@@ -23,7 +23,14 @@ Facts:
 - Solves NeetCode problems and builds CodeCrafters challenges (own shell and Redis in Python).
 - Writes technical blogs on dev.to (dev.to/sroy8091).
 - Hobbies: cricket and badminton. Drinks coffee (not chai).
-- Projects: Wordwick (Android hangman word game with streaks, XP, power-ups, on Play Store); Darwin (HLD system-design diagram builder, React 19 + Vite + Tailwind + TypeScript); Jutsu (generates an anime character from a GitHub user's repos with Gemini AI); Chort (URL shortener, Python/Django/MySQL); Maryo (Pygame dragon boss game); Snipcode (code snippet saving/sharing, Express/Node/Postgres); Syrus (self-learning voice chatbot, Python/NLTK).
+- Projects (tech used):
+  - Wordwick: Android hangman word game with categories, streaks, levels, XP, daily best, power-ups (Reveal, 50/50, Life, Freeze); on the Play Store; repo github.com/sroy8091/word-hangman.
+  - Darwin: HLD system-design diagram builder with drag-and-drop canvas, smart connectors, undo/redo, multi-select, image/JSON export; React 19, Vite, Tailwind CSS, TypeScript, hosted on Vercel.
+  - Jutsu: maps a GitHub user's repos to an anime character with a fun analysis; React, TypeScript, Gemini AI, Vercel.
+  - Chort: URL shortener, no login needed; Python, Django, MySQL, Bootstrap, HTML/CSS, hosted on Vercel.
+  - Maryo: Mario-inspired dragon boss fight with gravity and fireballs; Python, Pygame.
+  - Snipcode: save, share and search code snippets with login and profiles; Express, Node.js, PostgreSQL, Bootstrap, HTML/CSS.
+  - Syrus: self-learning chatbot that replies by voice; Python, NLTK, pyttsx3.
 - Links: GitHub github.com/sroy8091, LinkedIn linkedin.com/in/sroy8091, Ko-fi ko-fi.com/A0A5WBC1.
 - Contact: sroy8091@gmail.com.`;
 
@@ -45,9 +52,13 @@ const FAQ: { k: string[]; a: string }[] = [
   { k: ["achievement", "impact", "proud", "highlight"], a: "Highlights: LLM-powered CSV import at Atlassian (~60% less prep time), a Jira migration project type that unlocked $250K, and a 15%→60% booking jump from experiments at Unacademy." },
   { k: ["skill", "stack", "language", "tech", "python", "java", "node", "django", "spring", "backend"], a: "Java/Spring Boot and Python/Django mostly, plus Go and TypeScript; Kafka, SQS, PostgreSQL, DynamoDB, Redis; AWS, Kubernetes, Docker and Terraform. Also into ML with PyTorch." },
   { k: ["project", "built", "build", "portfolio", "app", "game"], a: "A few: Wordwick (Android word game), Darwin (system-design diagram builder), Jutsu (anime character from your GitHub repos), Chort (URL shortener), Maryo (Pygame boss fight), Snipcode (snippet sharing) and Syrus (voice chatbot)." },
-  { k: ["wordwick", "hangman"], a: "Wordwick is a hangman word game for Android with streaks, XP and power-ups — it's on the Play Store." },
-  { k: ["darwin", "diagram", "hld", "design"], a: "Darwin is a drag-and-drop high-level design diagram builder, built with React 19, Vite, Tailwind and TypeScript." },
-  { k: ["jutsu", "anime"], a: "Jutsu reads a GitHub user's repos and maps them to an anime character using Gemini AI." },
+  { k: ["wordwick", "hangman"], a: "Wordwick is an Android hangman game with categories, streaks, XP and power-ups (Reveal, 50/50, Life, Freeze) — it's on the Play Store." },
+  { k: ["darwin", "diagram", "hld", "design"], a: "Darwin is a drag-and-drop system-design diagram builder with smart connectors, undo/redo and image/JSON export — React 19, Vite, Tailwind CSS and TypeScript, on Vercel." },
+  { k: ["jutsu", "anime"], a: "Jutsu reads a GitHub user's repos and maps them to an anime character — React, TypeScript and Gemini AI, hosted on Vercel." },
+  { k: ["chort", "shortener", "url"], a: "Chort is a no-login URL shortener built with Python, Django, MySQL and Bootstrap." },
+  { k: ["maryo", "mario", "pygame", "dragon"], a: "Maryo is a Mario-inspired dragon boss fight with gravity and fireballs, built in Python with Pygame." },
+  { k: ["snipcode", "snippet"], a: "Snipcode lets you save, share and search code snippets — Express, Node.js, PostgreSQL and Bootstrap." },
+  { k: ["syrus", "chatbot", "voice"], a: "Syrus is a self-learning chatbot that replies by voice, built with Python, NLTK and pyttsx3 — an agent before it was cool." },
   { k: ["hobby", "hobbies", "free time", "fun", "cricket", "badminton", "sport", "coffee", "chai"], a: "Off the keyboard: cricket and badminton. Fuelled by coffee (not chai)." },
   { k: ["ai", "agent", "llm", "human", "robot", "bot"], a: "Powered by agents, steered by Sumit: agents help draft, a human writes the final commit." },
   { k: ["ml", "machine learning"], a: "He's a machine learning enthusiast and did Udacity's ML algorithms courses." },
