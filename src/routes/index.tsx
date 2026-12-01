@@ -35,6 +35,9 @@ type Project = {
 };
 
 const projects: Project[] = [
+  { title: "This Portfolio", img: askChat.url, note: "agents drafted. I shipped.", text: "The site you're on — a human-run portfolio with a chatbot that answers from the visitor's own device.",
+    bullets: ["Ask about me chat: no servers, no API keys, no model downloads", "Uses Chrome's built-in AI when it's already on the device, otherwise instant prepared answers", "5 questions per visitor, then it politely points at email", "Human-verification captcha, typo animations and an agent-log background", "Built with React 19, TanStack Start, Vite, Tailwind CSS, TypeScript"],
+    live: { label: "Live site", href: "https://sroy8091.github.io/" }, chat: true, repo: "https://github.com/sroy8091/sroy8091.github.io" },
   { title: "Wordwick", img: wordwick.url, note: "Because words stick.", text: "A word-guessing hangman game for Android with streaks, XP, and power-ups.",
     bullets: ["Classic hangman gameplay across multiple word categories", "Streaks, levels, XP, and daily best tracking", "Power-ups: Reveal, 50/50, Life, Freeze", "Built for Android"],
     live: { label: "Play Store", href: "https://play.google.com/store/apps/details?id=com.wordwick.game" }, repo: "https://github.com/sroy8091/word-hangman" },
@@ -56,9 +59,6 @@ const projects: Project[] = [
   { title: "Chatbot", img: syrus.url, note: "Built an agent before it was cool.", text: "Self Learning Chatbot",
     bullets: ["A chatbot that can reply with voice, built when chatbots were alien", "It can learn from the user and reply accordingly", "Built with python, nltk, pyttsx3"],
     video: "tLhd5MQm--c", repo: "https://github.com/sroy8091/Syrus" },
-  { title: "This Portfolio", img: askChat.url, note: "agents drafted. I shipped.", text: "The site you're on — a human-run portfolio with a chatbot that answers from the visitor's own device.",
-    bullets: ["Ask about me chat: no servers, no API keys, no model downloads", "Uses Chrome's built-in AI when it's already on the device, otherwise instant prepared answers", "5 questions per visitor, then it politely points at email", "Human-verification captcha, typo animations and an agent-log background", "Built with React 19, TanStack Start, Vite, Tailwind CSS, TypeScript"],
-    live: { label: "Live site", href: "https://sroy8091.github.io/" }, chat: true, repo: "https://github.com/sroy8091/sroy8091.github.io" },
 ];
 
 const socials = [
